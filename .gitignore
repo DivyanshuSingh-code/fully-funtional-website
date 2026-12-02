@@ -1,0 +1,7 @@
+node_modules/
+server/*.sqlite
+server/*.sqlite.tmp
+server/*.sqlite-wal
+server/*.sqlite-shm
+.env
+*.log

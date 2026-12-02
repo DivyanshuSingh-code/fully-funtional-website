@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MHTCET Unlocked: study material and college guidance for MHT CET</title>
+<meta name="description" content="Free and paid MHT CET study material, college guidance and exam updates from MHTCET Unlocked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="demo-bar" class="demo-bar hidden" role="status">Demo site: payments are simulated and no real money is charged.</div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="MHTCET Unlocked home"><i class="logo logo-s" role="img" aria-label="MHTCET Unlocked logo"></i><span class="brand-text">MHTCET <span>Unlocked</span></span></a>
+    <nav id="site-nav" aria-label="Main">
+      <a href="#predictor">Predictor</a><a href="#formulas">Formulas</a><a href="#qbank">Question bank</a><a href="#material">Material</a><a href="#colleges">Guidance</a><a href="#updates">Updates</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="bar-right"><div id="auth-controls"></div><button id="theme-btn" type="button" class="icon-btn" aria-label="Switch light or dark theme">◐</button><button id="menu-btn" type="button" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button></div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="known"><i class="logo logo-m" role="img" aria-label="MHTCET Unlocked logo"></i><span>The same MHTCET Unlocked you know from WhatsApp, now on the web.</span></div>
+      <h1>MHT CET, <em>unlocked.</em></h1>
+      <p class="lead">Study material, college guidance and exam updates for MHT CET students, all in one place. The same trusted WhatsApp community, now with a home on the web.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="#material">Browse study material</a>
+        <a class="btn btn-alt" href="#formulas">Formula sheets</a>
+        <a class="btn btn-alt" href="#qbank">Question banks</a>
+      </div>
+      <div class="stats"><span><b>Free</b> formula sheets and practice</span><span><b>Paid</b> premium sets</span><span><b>1-to-1</b> college guidance</span></div>
+    </div>
+    <div class="lockcard" id="lockcard">
+      <button class="lockbtn" id="lockbtn" aria-expanded="false" aria-controls="reveal" aria-label="Tap the lock to unlock">
+        <svg viewBox="0 0 120 130" aria-hidden="true">
+          <g class="shackle"><path d="M30 55V38a30 30 0 0 1 60 0v17" fill="none" stroke="var(--orange)" stroke-width="12" stroke-linecap="round"/></g>
+          <rect x="12" y="55" width="96" height="66" rx="14" fill="var(--teal)"/>
+          <circle cx="60" cy="84" r="9" fill="var(--bg)"/><rect x="56" y="88" width="8" height="18" rx="3" fill="var(--bg)"/>
+        </svg>
+      </button>
+      <p class="hint mt-10"><b>Tap the lock</b> to see what’s inside.</p>
+      <div class="reveal" id="reveal">
+        <h3>You’re in.</h3>
+        <p>Everything free is right here. Pick where to start:</p>
+        <div class="quick"><a class="btn btn-main btn-sm" href="#formulas">Formula sheets</a><a class="btn btn-alt btn-sm" href="#qbank">Question bank</a><a class="btn btn-alt btn-sm" href="#predictor">College predictor</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="predictor">
+  <div class="wrap">
+    <h2>College predictor</h2>
+    <p class="sub">Enter your MHT CET percentile to see which Computer Engineering colleges in Navi Mumbai and Panvel are within reach (General Open, state level).</p>
+    <form id="pf" class="pform">
+      <div><label for="pp">Your percentile</label><input id="pp" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="e.g. 94.50" required></div>
+      <div><label for="pa">Area</label><select id="pa"><option value="all">All areas</option><option>Airoli</option><option>Ghansoli</option><option>Koparkhairane</option><option>Vashi</option><option>Nerul</option><option>CBD Belapur</option><option>Kharghar</option><option>Kamothe</option><option>New Panvel</option><option>Panvel</option></select></div>
+      <button class="btn btn-main" type="submit">Predict colleges</button>
+    </form>
+    <div class="grid" id="pout" aria-live="polite"></div>
+    <p class="note">Indicative only. Based on typical closing percentiles for Computer Engineering (GOPENS). Cutoffs change every year and differ by category, round and seat type. Check the official CET Cell cutoff lists before deciding. For a plan built around your score, <a href="#colleges">ask us for guidance</a>.</p>
+  </div>
+</section>
+
+<section id="formulas" class="alt">
+  <div class="wrap">
+    <h2>Formula sheets</h2>
+    <p class="sub">Quick-revision formulas for Physics, Chemistry and Maths, grouped by chapter. Free, no sign-up needed.</p>
+    <div class="tools">
+      <div class="tabs" id="ftabs" role="group" aria-label="Choose subject"></div>
+      <div><label class="sr-only" for="fsearch">Search formulas</label><input id="fsearch" type="search" placeholder="Search a formula or chapter" autocomplete="off"></div>
+      <button id="fprint" type="button" class="btn btn-alt btn-xs">Print or save as PDF</button>
+    </div>
+    <div id="flist"></div>
+    <p class="note">Made for quick revision. Always confirm with your textbook and the official MHT CET syllabus.</p>
+  </div>
+</section>
+
+<section id="qbank">
+  <div class="wrap">
+    <h2>Chapter-wise question bank</h2>
+    <p class="sub">Free practice questions with instant answers and short solutions. The full chapter-wise bank is in the premium material below.</p>
+    <div class="tools">
+      <div class="tabs" id="qtabs" role="group" aria-label="Choose subject"></div>
+      <span id="qscore" class="muted" aria-live="polite"></span>
+      <button id="qreset" type="button" class="btn btn-alt btn-xs">Reset</button>
+    </div>
+    <div class="qgrid" id="qlist"></div>
+  </div>
+</section>
+
+<section id="material" class="alt">
+  <div class="wrap">
+    <h2>Study material</h2>
+    <p class="sub">Start with the free sheets. Get the premium sets when you’re ready to go deeper.</p>
+    <p id="status-banner" class="banner hidden" role="status"></p>
+    <div class="tabs" role="group" aria-label="Filter material">
+      <button class="tab" data-f="all" aria-pressed="true">All</button>
+      <button class="tab" data-f="free" aria-pressed="false">Free</button>
+      <button class="tab" data-f="paid" aria-pressed="false">Paid</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div id="lesson-viewer" class="lesson-box hidden" tabindex="-1"><h3 id="lesson-title"></h3><p id="lesson-content"></p></div>
+    <p class="note">Paid material unlocks in your account right after payment. Need help with a purchase? Use the contact form below.</p>
+  </div>
+</section>
+
+<section id="colleges">
+  <div class="wrap">
+    <h2>College guidance</h2>
+    <p class="sub">Choosing a college after the result is as important as the exam. We help you do it with clarity.</p>
+    <div class="two">
+      <div class="panel"><h3>Engineering and pharmacy</h3><p>Understand branches, college options and your chances based on your percentile and category.</p></div>
+      <div class="panel"><h3>CAP round support</h3><p>Know the registration steps, documents needed and how to fill your option form.</p></div>
+      <div class="panel"><h3>Cutoff understanding</h3><p>Learn how to read last year’s cutoffs and build a smart preference list.</p></div>
+      <div class="panel"><h3>One-to-one sessions</h3><p>Ask your questions directly and get a plan that fits your score and goals.</p></div>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span>Send us your percentile and category using the contact form.</span></li>
+      <li><b>2</b><span>We shortlist colleges and branches that fit you.</span></li>
+      <li><b>3</b><span>We guide you through each CAP round until you confirm a seat.</span></li>
+    </ol>
+    <p class="mt-22"><a class="btn btn-main" id="guideLink" href="#contact">Ask for guidance</a></p>
+  </div>
+</section>
+
+<section id="updates" class="alt">
+  <div class="wrap">
+    <h2>Exam updates</h2>
+    <p class="sub">Dates, notices and results are posted here as soon as they are published.</p>
+    <div class="upd">
+      <div class="upd-cat">
+        <div class="upd-row"><span>Registration, exam dates and admit card notices</span><button type="button" class="btn btn-alt btn-xs" data-cat="exam" aria-expanded="false" aria-controls="upd-exam">Get alerts</button></div>
+        <div id="upd-exam" class="upd-panel hidden" aria-live="polite"></div>
+      </div>
+      <div class="upd-cat">
+        <div class="upd-row"><span>Result and CAP round announcements</span><button type="button" class="btn btn-alt btn-xs" data-cat="results" aria-expanded="false" aria-controls="upd-results">Get alerts</button></div>
+        <div id="upd-results" class="upd-panel hidden" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions students ask</h2>
+    <details class="chap"><summary>Is the free material really free?</summary><p class="ans">Yes. The formula sheets and question bank on this page are free and need no sign-up.</p></details>
+    <details class="chap"><summary>How do I buy premium material?</summary><p class="ans">Create a free account, press Buy now on the item you want and complete the payment. The item then shows Open material in your account. Any extra links are shared by the admin.</p></details>
+    <details class="chap"><summary>How accurate is the college predictor?</summary><p class="ans">It is a guide only. It uses typical closing percentiles for General Open, and real cutoffs change every year by category, round and seat type. Always check the official CET Cell lists.</p></details>
+    <details class="chap"><summary>Is my account safe?</summary><p class="ans">Passwords are never stored in plain text, and your login uses a protected session cookie. Use a password you do not use anywhere else.</p></details>
+    <details class="chap"><summary>How do I contact you?</summary><p class="ans">Use the form in the Contact section. It opens WhatsApp with your message ready to send. You can also join the group with the green button at the bottom left.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Talk to us</h2>
+      <p>Questions about material, payments or colleges? Message the admin directly.</p>
+      <p><a class="btn btn-alt" href="tel:+919527840966">Call admin: +91 95278 40966</a></p>
+      <p class="muted">Or send your question using the form. It opens in WhatsApp, ready to send.</p>
+    </div>
+    <form id="form">
+      <div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+      <div><label for="t">I need help with</label>
+        <select id="t"><option>Study material</option><option>College guidance</option><option>Payment or access</option><option>Something else</option></select></div>
+      <div><label for="m">Message</label><textarea id="m"></textarea></div>
+      <button class="btn btn-main" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+</main>
+
+
+<div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="modal-card">
+    <h3 id="auth-title">Sign In</h3>
+    <form id="auth-form">
+      <div><label class="sr-only" for="email">Email address</label>
+      <input type="email" id="email" placeholder="Email address" autocomplete="email" maxlength="254" required></div>
+      <div><label class="sr-only" for="password">Password</label>
+      <input type="password" id="password" placeholder="Password" maxlength="128" autocomplete="current-password" required></div>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button type="submit" id="auth-submit" class="btn btn-main full">Continue</button>
+    </form>
+    <p class="switch-text"><span id="auth-switch-label">Don't have an account?</span> <a href="#" id="toggle-auth-mode" class="linkbtn">Sign Up</a></p>
+    <button id="close-auth-btn" type="button" class="btn btn-ghost full">Cancel</button>
+  </div>
+</div>
+
+<footer><div class="wrap">© MHTCET Unlocked. Not affiliated with the State CET Cell, Maharashtra.</div></footer>
+<a class="float" href="https://chat.whatsapp.com/DteX8abG6Z6DCezzdg9Hfv" target="_blank" rel="noopener" aria-label="Join the MHTCET Unlocked WhatsApp group">Join WhatsApp</a>
+
+<script src="content.js"></script>
+<script src="extras.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
