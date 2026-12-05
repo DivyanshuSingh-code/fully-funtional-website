@@ -13,9 +13,9 @@
   let updates = [];
   const score = { physics: [0, 0], chemistry: [0, 0], maths: [0, 0] }; // [correct, answered]
 
-  function makeTabs(container, current, onPick) {
+  function makeTabs(container, current, onPick, items = SUBJECTS) {
     container.replaceChildren();
-    for (const [key, label] of SUBJECTS) {
+    for (const [key, label] of items) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "tab";
@@ -149,6 +149,153 @@
 
   $("qreset").addEventListener("click", drawQuestions);
 
+
+  /* ---------- roadmaps (2-month study plan + admission process) ---------- */
+  let rmKind = "prep";
+  const rmDone = {}; // roadmap name -> Set of finished step numbers
+
+  function loadDone(kind) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ROADMAPS[kind].key) || "[]");
+      return new Set(Array.isArray(saved) ? saved.filter(Number.isInteger) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveDone(kind) {
+    try {
+      localStorage.setItem(ROADMAPS[kind].key, JSON.stringify([...rmDone[kind]]));
+    } catch {
+      /* progress just will not persist */
+    }
+  }
+
+  function stepTotal(rm) {
+    return rm.phases.reduce((sum, ph) => sum + ph.steps.length, 0);
+  }
+
+  function updateRoadmapProgress(kind) {
+    const total = stepTotal(ROADMAPS[kind]);
+    $("rmbar").max = total;
+    $("rmbar").value = rmDone[kind].size;
+    $("rmtext").textContent = `${rmDone[kind].size} of ${total} steps done`;
+  }
+
+  function drawRoadmap() {
+    const kind = rmKind;
+    const rm = ROADMAPS[kind];
+    if (!rmDone[kind]) rmDone[kind] = loadDone(kind);
+    const done = rmDone[kind];
+
+    makeTabs(
+      $("rmtabs"),
+      kind,
+      (k) => {
+        rmKind = k;
+        drawRoadmap();
+      },
+      Object.entries(ROADMAPS).map(([k, v]) => [k, v.label])
+    );
+    $("rmtitle").textContent = rm.title;
+    $("rmsub").textContent = rm.sub;
+
+    const note = $("rmnote");
+    note.replaceChildren();
+    const parts = rm.note.split("{link}");
+    note.appendChild(document.createTextNode(parts[0]));
+    if (rm.link && parts.length > 1) {
+      const a = document.createElement("a");
+      a.href = rm.link.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = rm.link.text;
+      note.append(a, document.createTextNode(parts[1]));
+    }
+
+    const wrap = $("rmap");
+    wrap.replaceChildren();
+    let n = 0;
+
+    for (const ph of rm.phases) {
+      const head = document.createElement("h3");
+      head.className = "phase";
+      head.textContent = ph.phase;
+      wrap.appendChild(head);
+
+      for (const st of ph.steps) {
+        const idx = n++;
+        const card = document.createElement("div");
+        card.className = "rstep" + (done.has(idx) ? " done" : "");
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = "rm-" + idx;
+        cb.checked = done.has(idx);
+        cb.setAttribute("aria-label", "Mark step done: " + st.t);
+        cb.addEventListener("change", () => {
+          if (cb.checked) done.add(idx);
+          else done.delete(idx);
+          card.classList.toggle("done", cb.checked);
+          saveDone(kind);
+          updateRoadmapProgress(kind);
+        });
+
+        const body = document.createElement("div");
+        const h = document.createElement("h4");
+        h.textContent = `Step ${idx + 1}: ${st.t}`;
+        const d = document.createElement("p");
+        d.textContent = st.d;
+        const ul = document.createElement("ul");
+        for (const item of st.do) {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        }
+        const tip = document.createElement("p");
+        tip.className = "rtip";
+        tip.textContent = "Watch out: " + st.tip;
+        body.append(h, d, ul, tip);
+
+        card.append(cb, body);
+        wrap.appendChild(card);
+      }
+    }
+
+    const extras = $("rmextras");
+    extras.replaceChildren();
+    for (const ex of rm.extras) {
+      const det = document.createElement("details");
+      det.className = "chap";
+      const sum = document.createElement("summary");
+      sum.textContent = ex.title;
+      const list = document.createElement("ul");
+      list.className = "plain";
+      for (const item of ex.items) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      }
+      det.append(sum, list);
+      extras.appendChild(det);
+    }
+
+    const mistakes = $("rmmistakes");
+    mistakes.replaceChildren();
+    for (const m of rm.mistakes) {
+      const li = document.createElement("li");
+      li.textContent = m;
+      mistakes.appendChild(li);
+    }
+    updateRoadmapProgress(kind);
+  }
+
+  $("rmreset").addEventListener("click", () => {
+    rmDone[rmKind] = new Set();
+    saveDone(rmKind);
+    drawRoadmap();
+  });
+
   /* ---------- updates feed ---------- */
   async function loadUpdates() {
     try {
@@ -259,6 +406,7 @@
     }
   };
 
+  drawRoadmap();
   drawFormulas();
   drawQuestions();
 })();

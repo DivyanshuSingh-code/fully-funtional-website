@@ -280,3 +280,189 @@ const QUESTIONS = {
       o: ["155", "145", "165", "310"], a: 0, s: "Sₙ = (n/2)[2a + (n − 1)d] = 5 × [4 + 27] = 155." }
   ]
 };
+
+/* Admission roadmap (first-year B.E. / B.Tech through MHT CET, based on the 2026 CAP process).
+   Dates, fees and rules change every year, so the page tells students to confirm on the official portal. */
+const ROADMAP = [
+  { phase: "Phase 1: Before the exam", steps: [
+    { t: "Check eligibility and register for MHT CET",
+      d: "Everything starts on the official CET Cell portal.",
+      do: ["Read the information brochure for eligibility and the exam pattern", "Fill the online form, upload your photo and signature, and pay the fee", "Save the confirmation page and your login details"],
+      tip: "Write your name exactly as it appears on your Class 10 marksheet. Spelling mismatches cause trouble in document verification." },
+    { t: "Download the admit card and take the exam",
+      d: "You will get a date, shift and centre for the PCM group paper.",
+      do: ["Download the admit card and check the centre and shift", "Carry the admit card and a valid photo ID", "Reach the centre early"],
+      tip: "Keep a printed copy of the admit card and do a practice trip to the centre if it is far." },
+    { t: "Check your result and save the scorecard",
+      d: "Your result is shown as a percentile, and that percentile decides your merit.",
+      do: ["Download the scorecard and note your percentile", "Try the college predictor on this site to see realistic options", "Save the scorecard as a PDF, because you will upload it later"],
+      tip: "The predictor is a guide, not a promise. Real cutoffs change every year." }
+  ]},
+  { phase: "Phase 2: Get ready for CAP", steps: [
+    { t: "Collect your documents early",
+      d: "CAP means Centralised Admission Process, the online system that gives out engineering seats in Maharashtra.",
+      do: ["MHT CET scorecard and admit card", "Class 10 and Class 12 marksheets", "Domicile or nationality certificate", "Category documents if you claim a reservation: caste certificate, caste validity, non-creamy layer, and EWS or income certificate where applicable", "Passport-size photo, signature and photo ID"],
+      tip: "Caste validity and non-creamy layer certificates can take weeks. Apply before CAP opens, not after." },
+    { t: "Register for CAP and choose how to verify documents",
+      d: "Register once on the CET Cell admission portal using your MHT CET details.",
+      do: ["Fill the application and upload your documents", "Pay the application fee", "Choose online e-scrutiny or verification at a Facilitation Centre, whichever is offered that year"],
+      tip: "Without a valid CAP registration you cannot fill options or receive a seat." },
+    { t: "Get your documents verified",
+      d: "Your application is confirmed only after verification.",
+      do: ["Complete e-scrutiny or visit the Facilitation Centre", "Check the verification status on your login", "Fix any discrepancy remark before the deadline"],
+      tip: "Do not leave verification for the last day. Portals get slow and deadlines are strict." },
+    { t: "Study the merit lists and seat matrix",
+      d: "Merit mainly follows your MHT CET percentile.",
+      do: ["Check the provisional merit list for mistakes in your details", "Report any error through the portal as instructed", "Check the final merit list and the seat matrix to see how many seats each branch has"],
+      tip: "A wrong entry in the merit list can cost you a seat, so check every detail." }
+  ]},
+  { phase: "Phase 3: Option form and seat allotment", steps: [
+    { t: "Make your option form",
+      d: "You list colleges and branches in the order you prefer. Seats are given by merit and your preference order.",
+      do: ["Shortlist with the college predictor and last year's cutoffs", "Mix ambitious, realistic and safe choices", "Put your favourite first and keep the order honest", "Confirm the form and save a PDF copy"],
+      tip: "Only list options you would really join. If you get your first preference, the seat is locked for you." },
+    { t: "Check your allotment",
+      d: "Results come out round by round.",
+      do: ["Log in on the result day and open the allotment letter", "Note the college, branch, choice number and last date", "Download and save the letter"],
+      tip: "Read the notice for every round. Rules and dates can change between rounds." },
+    { t: "Choose Freeze or Betterment",
+      d: "What you do next depends on which preference you got.",
+      do: ["First preference allotted (auto-freeze): you must accept, pay the seat acceptance fee and report. You cannot take part in later rounds.", "Lower preference and you are happy: choose Freeze, pay the fee and report. You leave the CAP rounds.", "Lower preference and you want better: choose Betterment (also called Float). You keep the seat for now and can move up in the next round."],
+      tip: "Betterment is not offered after the final round, and a missed deadline can cancel your seat." },
+    { t: "Pay the seat acceptance fee and report on time",
+      d: "Do this inside the window shown on the portal.",
+      do: ["Pay the fee online through your login", "Self-verify or report to the allotted institute as the notice says", "Keep the payment receipt"],
+      tip: "Deadlines are sometimes extended, but never plan on it." },
+    { t: "Repeat for the next rounds",
+      d: "If you chose Betterment, you can try for a better seat.",
+      do: ["Check the new seat matrix and vacancies", "Edit your option form when it reopens before each round", "Check the new allotment and choose Freeze or Betterment again"],
+      tip: "In the last round, take the best seat you can, because there is no betterment after it." }
+  ]},
+  { phase: "Phase 4: Confirm your admission", steps: [
+    { t: "Report to the college with your originals",
+      d: "Your seat is real only after the college confirms your admission.",
+      do: ["Take the scorecard, CAP allotment letter, final merit letter, Class 10 and 12 marksheets and your category documents", "Carry the originals and a set of photocopies", "Pay the college fee as asked and collect the receipt"],
+      tip: "Keep the fee receipt and the admission confirmation safe. You will need them all year." },
+    { t: "If you have no seat, watch for later rounds",
+      d: "Seats left empty after CAP are filled in later rounds or at institute level.",
+      do: ["Follow official notices for vacancy rounds", "Register for any non-CAP or institute-level process if you did not get a seat"],
+      tip: "Keep checking the official portal and your preferred colleges' notices." }
+  ]}
+];
+
+const ROADMAP_MISTAKES = [
+  "Leaving documents or verification for the last day",
+  "Putting colleges in the wrong order, or listing ones you would never join",
+  "Choosing Freeze without knowing it ends your chance in later rounds",
+  "Missing the seat acceptance or reporting deadline",
+  "Trusting forwarded messages instead of the official portal",
+  "Not saving PDFs of your application, option form and allotment letters"
+];
+
+/* Study plan for the last 2 months (PCM group), based on the 2026 exam pattern. */
+const PREP_PHASES = [
+  { phase: "Weeks 1 and 2: Know where you stand", steps: [
+    { t: "Get the syllabus and exam pattern straight",
+      d: "Plan around how the paper really works.",
+      do: ["Download the current brochure and syllabus from the official CET Cell site", "Remember the paper: 150 MCQs in 3 hours, Maths 50 questions of 2 marks, Physics 50 and Chemistry 50 of 1 mark each", "About 80% of questions come from Class 12 and 20% from Class 11, so give Class 12 most of your time", "Use the Maharashtra State Board textbooks as your base"],
+      tip: "There is no negative marking, so never leave a question blank." },
+    { t: "Take a full mock test to find your starting point",
+      d: "You cannot plan well until you know what is weak.",
+      do: ["Attempt a full-length paper in 3 hours without breaks", "Write down your score in each subject", "List the chapters where you got questions wrong or skipped them"],
+      tip: "The first score is only a starting point. Do not judge yourself by it." },
+    { t: "Build your chapter tracker",
+      d: "A simple table keeps the next 8 weeks organised.",
+      do: ["List every chapter and mark it strong, medium or weak", "Start with high-weight Class 12 chapters", "Set one clear weekly target for each subject"],
+      tip: "Use the free formula sheets and question bank on this site for quick chapter checks." },
+    { t: "Fix a daily routine you can keep",
+      d: "Consistency beats one heroic week.",
+      do: ["Study in 90-minute blocks, like the two 90-minute sections of the exam", "Touch all three subjects every day, with extra practice time on Maths and Physics", "Keep a regular sleep time and one lighter day each week"],
+      tip: "A routine you can follow for 8 weeks beats a tough one you drop in week 2." }
+  ]},
+  { phase: "Weeks 3 and 4: Finish concepts, build accuracy", steps: [
+    { t: "Close the gaps in your weak chapters",
+      d: "Fix weak chapters one at a time, instead of reading everything again.",
+      do: ["Study one weak chapter from the State Board textbook", "Make a one-page sheet of formulas or reactions for it", "Solve 20 to 30 questions and check the answers the same day"],
+      tip: "Finish all new syllabus by the end of week 4. The later weeks are for practice." },
+    { t: "Practise chapter-wise with a timer",
+      d: "Time pressure is part of the exam, so practise with it from now on.",
+      do: ["Solve in sets of about 25 questions with a timer", "Aim for roughly 1 minute per Physics or Chemistry question and under 2 minutes per Maths question", "Skip a question that eats too much time and come back to it"],
+      tip: "Speed comes from solving sets, not from rereading theory." },
+    { t: "Keep an error log",
+      d: "Your own mistakes are the best revision material.",
+      do: ["Write down every wrong answer and the reason: concept gap, silly error, calculation slip or guess", "Read the log twice a week", "Turn repeated mistakes into short flashcards"],
+      tip: "Most students lose marks to the same few mistakes. The log shows yours." }
+  ]},
+  { phase: "Weeks 5 and 6: Mock test phase", steps: [
+    { t: "Take a full mock every 2 to 3 days",
+      d: "Treat each mock like the real paper.",
+      do: ["Sit the full 3 hours in one go, at the same time of day as your exam slot", "Keep your phone away and use only what the exam allows", "Attempt every question, since wrong answers cost nothing"],
+      tip: "If you are stuck near the end, mark an option anyway. There is no negative marking." },
+    { t: "Review every mock the same day",
+      d: "The review teaches more than the test itself.",
+      do: ["Spend at least as long reviewing as you spent testing", "Add every mistake to your error log", "Redo the wrong questions after two days"],
+      tip: "A mock you do not review is wasted time." },
+    { t: "Sharpen speed and strategy",
+      d: "Small habits add marks.",
+      do: ["Find the order of attempting questions that works best for you and keep it", "Practise standard results and calculation shortcuts in Maths", "Track your score in each subject across mocks to see where marks are growing"],
+      tip: "Maths carries half of all marks, so protect your Maths accuracy." }
+  ]},
+  { phase: "Weeks 7 and 8: Revise and stay calm", steps: [
+    { t: "Revise from your own notes",
+      d: "Use what you have already built.",
+      do: ["Go through the formula sheets, reaction lists and your error log", "Solve previous years' papers and sample papers", "Do short daily tests on your weakest chapters"],
+      tip: "Do not start new topics or new books in the last 10 days." },
+    { t: "Keep the last week light and steady",
+      d: "You want a fresh mind on exam day.",
+      do: ["Study in shorter sessions and revise instead of learning", "Take one light mock early in the week", "Go to bed on time every night"],
+      tip: "Rest helps recall more than extra late-night hours. Skip the score comparisons with friends." },
+    { t: "Prepare for exam day",
+      d: "Remove every avoidable problem.",
+      do: ["Print your admit card and keep a valid photo ID ready", "Check the centre address and plan the journey the day before", "Read the instructions on the admit card and follow the centre's rules", "Watch the clock for each 90-minute section"],
+      tip: "Reach early, breathe, and start with questions you are sure about." }
+  ]}
+];
+
+const PREP_MISTAKES = [
+  "Starting new books or new coaching material in the last month",
+  "Skipping mocks because the syllabus is not finished",
+  "Taking mocks but never reviewing them",
+  "Ignoring Class 11 chapters, which bring about 20% of the questions",
+  "Leaving questions blank, even though there is no negative marking",
+  "Studying all night and skipping sleep before mocks and the exam"
+];
+
+const PREP_DAILY = [
+  "Block 1 (90 min): Maths practice, while you are freshest",
+  "Block 2 (90 min): Physics, concepts plus numericals",
+  "Break and lunch",
+  "Block 3 (90 min): Chemistry, theory plus numericals",
+  "Block 4 (60 min): a timed set of 25 mixed questions",
+  "Last 30 min: formula sheet and error log, then sleep on time",
+  "Adjust the timings to your college or school schedule"
+];
+
+const ROADMAPS = {
+  prep: {
+    label: "2-month study plan",
+    key: "pp-done",
+    title: "How to prepare for MHT CET in the last 2 months",
+    sub: "Eight weeks in four phases for the PCM group. Tick each step when you finish it and we will remember your progress on this device.",
+    note: "This plan follows the 2026 pattern: 150 MCQs in 3 hours, no negative marking, about 20% of questions from Class 11 and 80% from Class 12 of the Maharashtra State Board syllabus. Check the current year's brochure on the {link} in case anything changes.",
+    link: { text: "official CET Cell portal", href: "https://cetcell.mahacet.org" },
+    phases: PREP_PHASES,
+    mistakes: PREP_MISTAKES,
+    extras: [{ title: "Sample daily timetable", items: PREP_DAILY }]
+  },
+  admission: {
+    label: "Admission process",
+    key: "rm-done",
+    title: "Roadmap to admission",
+    sub: "From MHT CET registration to your first day in college. Tick each step when you finish it and we will remember your progress on this device.",
+    note: "This roadmap is for first-year B.E. / B.Tech admission through MHT CET and follows the 2026 CAP process. Dates, fees and rules change every year, so confirm everything on the {link}.",
+    link: { text: "official CET Cell portal", href: "https://cetcell.mahacet.org" },
+    phases: ROADMAP,
+    mistakes: ROADMAP_MISTAKES,
+    extras: []
+  }
+};
